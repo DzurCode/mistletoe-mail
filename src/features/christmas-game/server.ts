@@ -1,0 +1,1 @@
+export { getRecipientByCode } from "./queries";
