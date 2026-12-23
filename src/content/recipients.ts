@@ -1,7 +1,5 @@
 import type { GameOrnament, RecipientPayload } from "@/features/christmas-game/types";
-
-export const FINAL_GREETING =
-  "¡Feliz Navidad! Que no te falten la salud, la mesa llena, la gente que te quiere y motivos para reírte. Y que el 2027 te salga bonito.";
+import { FINAL_GREETING, GENERIC_MESSAGES } from "./greetings";
 
 const OBJECTS_PER_GAME = 12;
 
@@ -108,7 +106,7 @@ const FRIDA_OBJECTS = fillToTwelve([
 export const GENERIC_RECIPIENT: RecipientPayload = {
   nickname: "amigo",
   isGeneric: true,
-  message: "Que tengas una linda Navidad, con comida rica y buena compañía.",
+  message: GENERIC_MESSAGES[0],
   finalGreeting: FINAL_GREETING,
   objects: [...CHRISTMAS_FILLERS],
 };
