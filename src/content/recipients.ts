@@ -151,7 +151,7 @@ export const RECIPIENTS_BY_CODE: Readonly<Record<string, RecipientPayload>> = {
   "frida-w9c6": {
     nickname: "Frida",
     message:
-      "En otra vida quizá nos tocaba el mismo baile. En esta, que no te falten viajes.",
+      "Que el próximo año te regale cumbres nuevas, playas largas y mil sellos más en el pasaporte. ¡Feliz Navidad, Frida!",
     finalGreeting: FINAL_GREETING,
     objects: FRIDA_OBJECTS,
   },
