@@ -1,0 +1,388 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-night-deep: #0b1622;
+  --color-night-mid: #132638;
+  --color-night-card: #172e44;
+  --color-pine-dark: #143d2b;
+  --color-pine-mid: #1e5c40;
+  --color-pine-light: #2b7a55;
+  --color-gold: #f4c542;
+  --color-gold-soft: #fde68a;
+  --color-crimson: #d9434e;
+  --color-crimson-bright: #ef535d;
+  --color-snow: #f8fafc;
+  --color-snow-muted: #cbd5e1;
+
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+}
+
+html,
+body {
+  background: radial-gradient(circle at 50% 0%, #173049 0%, #0b1622 72%);
+  color: var(--color-snow);
+  min-height: 100%;
+}
+
+/* ==========================================================================
+   Game floating & burst animations (transform + opacity only)
+   ========================================================================== */
+
+@keyframes float-bob-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-3deg);
+  }
+  50% {
+    transform: translate3d(6px, -14px, 0) rotate(3deg);
+  }
+}
+
+@keyframes float-bob-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(2.5deg);
+  }
+  50% {
+    transform: translate3d(-7px, -12px, 0) rotate(-2.5deg);
+  }
+}
+
+@keyframes float-spawn {
+  0% {
+    opacity: 0;
+    transform: scale(0.35) translate3d(0, 18px, 0);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.08) translate3d(0, -4px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes burst-particle {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--burst-x, 0px), var(--burst-y, -30px), 0)
+      scale(0.25) rotate(140deg);
+  }
+}
+
+@keyframes pop-ring {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.4);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.65);
+  }
+}
+
+.animate-float-a {
+  animation: float-bob-a 3.4s ease-in-out infinite;
+}
+
+.animate-float-b {
+  animation: float-bob-b 3.9s ease-in-out infinite;
+}
+
+.animate-float-spawn {
+  animation: float-spawn 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-burst-particle {
+  animation: burst-particle 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-pop-ring {
+  animation: pop-ring 0.42s ease-out forwards;
+}
+
+/* ==========================================================================
+   Animated 2.5D Christmas Tree (CSS-only, transform + opacity only)
+   ========================================================================== */
+
+@keyframes tree-grow-trunk {
+  0% {
+    opacity: 0;
+    transform: scaleY(0.1);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+@keyframes tree-grow-tier {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.72);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ornament-drop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -34px, 0) scale(0.5);
+  }
+  65% {
+    opacity: 1;
+    transform: translate3d(0, 5px, 0) scale(1.1);
+  }
+  84% {
+    opacity: 1;
+    transform: translate3d(0, -3px, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes ornament-sway {
+  0%,
+  100% {
+    transform: rotate(-3.5deg);
+  }
+  50% {
+    transform: rotate(3.5deg);
+  }
+}
+
+@keyframes ornament-jump {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  35% {
+    transform: translate3d(0, -14px, 0) scale(1.16);
+  }
+  70% {
+    transform: translate3d(0, 3px, 0) scale(0.95);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes star-light-up {
+  0% {
+    opacity: 0.15;
+    transform: scale(0.55) rotate(-18deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.22) rotate(8deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes star-burst {
+  0% {
+    opacity: 0;
+    transform: scale(0.35);
+  }
+  35% {
+    opacity: 0.95;
+    transform: scale(1.25);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.85);
+  }
+}
+
+@keyframes star-glow-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes light-blink {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scale(0.88);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes snow-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -12px, 0);
+  }
+  12% {
+    opacity: 0.85;
+  }
+  88% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(10px, 380px, 0);
+  }
+}
+
+@keyframes cursor-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes star-twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.25);
+  }
+}
+
+.bg-twinkle {
+  animation: star-twinkle 3.6s ease-in-out var(--twinkle-delay, 0s) infinite;
+}
+
+.tree-trunk {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: tree-grow-trunk 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+.tree-tier-1 {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: tree-grow-tier 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+}
+
+.tree-tier-2 {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: tree-grow-tier 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.65s both;
+}
+
+.tree-tier-3 {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: tree-grow-tier 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.95s both;
+}
+
+.tree-ornament-drop {
+  animation: ornament-drop 0.52s cubic-bezier(0.22, 1, 0.36, 1)
+    var(--drop-delay, 1.3s) both;
+}
+
+.tree-ornament-sway {
+  transform-origin: top center;
+  animation: ornament-sway 3.6s ease-in-out var(--sway-delay, 3.6s) infinite;
+}
+
+.tree-ornament-jump {
+  animation: ornament-jump 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.tree-star {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: star-light-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) 3.45s both;
+}
+
+.tree-star-burst {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: star-burst 0.85s ease-out 3.55s both;
+}
+
+.tree-star-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: star-glow-pulse 2.4s ease-in-out 4.1s infinite both;
+}
+
+.tree-light {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: light-blink 1.8s ease-in-out var(--light-delay, 3.8s) infinite both;
+}
+
+.tree-snowflake {
+  opacity: 0;
+  animation: snow-fall var(--snow-duration, 7s) linear var(--snow-delay, 3.9s)
+    infinite;
+}
+
+.animate-cursor-blink {
+  animation: cursor-blink 1s step-end infinite;
+}
+
+/* ==========================================================================
+   Reduced Motion Support
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-a,
+  .animate-float-b,
+  .animate-float-spawn,
+  .animate-burst-particle,
+  .animate-pop-ring,
+  .tree-trunk,
+  .tree-tier-1,
+  .tree-tier-2,
+  .tree-tier-3,
+  .tree-ornament-drop,
+  .tree-ornament-sway,
+  .tree-ornament-jump,
+  .tree-star,
+  .tree-star-glow,
+  .tree-light,
+  .bg-twinkle,
+  .animate-cursor-blink {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .tree-star-burst,
+  .tree-snowflake {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+}
