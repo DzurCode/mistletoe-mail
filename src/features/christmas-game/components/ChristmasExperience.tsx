@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { FINAL_GREETINGS, GENERIC_MESSAGES } from "@/content/greetings";
 import { MusicBoxPlayer } from "@/features/christmas-game/audio/musicBox";
 import type {
   GameOrnament,
@@ -19,6 +20,13 @@ interface ChristmasExperienceProps {
   whatsappNumber: string;
 }
 
+function pickRandom(messages: readonly string[], fallback: string): string {
+  if (messages.length === 0) {
+    return fallback;
+  }
+  return messages[Math.floor(Math.random() * messages.length)] ?? fallback;
+}
+
 export function ChristmasExperience({
   recipient,
   whatsappNumber,
@@ -26,7 +34,28 @@ export function ChristmasExperience({
   const [stage, setStage] = useState<GameStage>("start");
   const [isMuted, setIsMuted] = useState(false);
   const [collected, setCollected] = useState<GameOrnament[]>([]);
+  const [randomFirstMessage, setRandomFirstMessage] = useState(
+    recipient.message,
+  );
+  const [randomFinalGreeting, setRandomFinalGreeting] = useState(
+    recipient.finalGreeting,
+  );
   const playerRef = useRef<MusicBoxPlayer | null>(null);
+
+  useEffect(() => {
+    const id = window.setTimeout(() => {
+      if (recipient.isGeneric) {
+        setRandomFirstMessage(pickRandom(GENERIC_MESSAGES, recipient.message));
+      } else {
+        setRandomFirstMessage(recipient.message);
+      }
+      setRandomFinalGreeting(
+        pickRandom(FINAL_GREETINGS, recipient.finalGreeting),
+      );
+    }, 0);
+
+    return () => window.clearTimeout(id);
+  }, [recipient.isGeneric, recipient.message, recipient.finalGreeting]);
 
   useEffect(() => {
     const player = new MusicBoxPlayer();
@@ -92,7 +121,7 @@ export function ChristmasExperience({
           <MessageScreen
             nickname={recipient.nickname}
             isGeneric={recipient.isGeneric}
-            message={recipient.message}
+            message={randomFirstMessage}
             onContinue={handleContinueToTree}
           />
         )}
@@ -101,7 +130,7 @@ export function ChristmasExperience({
           <TreeScreen
             nickname={recipient.nickname}
             isGeneric={recipient.isGeneric}
-            finalGreeting={recipient.finalGreeting}
+            finalGreeting={randomFinalGreeting}
             ornaments={collected.length > 0 ? collected : recipient.objects}
             whatsappNumber={whatsappNumber}
           />

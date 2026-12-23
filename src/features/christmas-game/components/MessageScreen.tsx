@@ -1,5 +1,7 @@
 "use client";
 
+import { SantaSvg } from "./ornaments/SantaSvg";
+
 interface MessageScreenProps {
   nickname: string;
   isGeneric?: boolean;
@@ -16,6 +18,10 @@ export function MessageScreen({
   return (
     <section className="flex min-h-dvh flex-col items-center justify-center px-6 py-16 text-center">
       <div className="w-full max-w-md rounded-3xl border border-gold/30 bg-night-card/90 p-8 shadow-2xl">
+        <div className="mx-auto mb-4 h-24 w-24">
+          <SantaSvg idPrefix="message-santa" />
+        </div>
+
         <p className="font-display text-sm font-semibold tracking-wider text-gold uppercase">
           {isGeneric ? "Para ti" : `Para ${nickname}`}
         </p>
