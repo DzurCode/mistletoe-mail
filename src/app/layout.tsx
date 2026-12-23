@@ -71,6 +71,18 @@ export default function RootLayout({
     >
       <body className="min-h-full overflow-x-hidden bg-night-deep text-snow font-body selection:bg-gold/30 selection:text-snow">
         {children}
+        <footer className="relative z-10 py-4 text-center text-xs text-snow-muted/60">
+          © 2026{" "}
+          <a
+            href="https://etheriadev.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline decoration-snow-muted/40 underline-offset-2 transition-colors hover:text-snow"
+          >
+            EtheriaDev
+          </a>
+          . All rights reserved.
+        </footer>
       </body>
     </html>
   );
