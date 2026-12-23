@@ -19,8 +19,44 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+function getMetadataBase(): URL {
+  const vercelHost =
+    process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim() ||
+    process.env.VERCEL_URL?.trim();
+
+  if (vercelHost) {
+    try {
+      return new URL(
+        vercelHost.startsWith("http") ? vercelHost : `https://${vercelHost}`,
+      );
+    } catch {
+      return new URL("http://localhost:3000");
+    }
+  }
+
+  return new URL("http://localhost:3000");
+}
+
+const siteTitle = "Mistletoe Mail — Especial de Navidad";
+const siteDescription =
+  "Toca los 12 adornos flotantes para atraparlos, lee tu mensaje personalizado y arma tu árbol navideño.";
+
 export const metadata: Metadata = {
-  title: "Navidad",
+  metadataBase: getMetadataBase(),
+  title: siteTitle,
+  description: siteDescription,
+  openGraph: {
+    title: siteTitle,
+    description: siteDescription,
+    type: "website",
+    locale: "es_PE",
+    siteName: "Mistletoe Mail",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteTitle,
+    description: siteDescription,
+  },
 };
 
 export default function RootLayout({
