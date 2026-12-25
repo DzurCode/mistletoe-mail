@@ -37,9 +37,8 @@ function getMetadataBase(): URL {
   return new URL("http://localhost:3000");
 }
 
-const siteTitle = "Mistletoe Mail — Especial de Navidad";
-const siteDescription =
-  "Toca los 12 adornos flotantes para atraparlos, lee tu mensaje personalizado y arma tu árbol navideño.";
+const siteTitle = "Especial de Navidad";
+const siteDescription = "Entra y descubre tu árbol de Navidad.";
 
 export const metadata: Metadata = {
   metadataBase: getMetadataBase(),

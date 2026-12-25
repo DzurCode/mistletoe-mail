@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Mistletoe Mail — Especial de Navidad";
+export const alt = "Entra y descubre tu árbol de Navidad";
 
 export const size = {
   width: 1200,
@@ -113,34 +113,20 @@ export default function OpenGraphImage() {
           <div
             style={{
               display: "flex",
-              fontSize: 72,
+              fontSize: 64,
               fontWeight: 800,
-              lineHeight: 1.05,
-              letterSpacing: -1.5,
+              lineHeight: 1.12,
+              letterSpacing: -1,
               color: "#f8fafc",
             }}
           >
-            Mistletoe Mail
-          </div>
-
-          <div
-            style={{
-              display: "flex",
-              fontSize: 28,
-              lineHeight: 1.4,
-              color: "#cbd5e1",
-              fontWeight: 500,
-            }}
-          >
-            Toca los 12 adornos flotantes para atraparlos, lee tu mensaje
-            personalizado y arma tu árbol navideño.
+            Entra y descubre tu árbol de Navidad
           </div>
 
           <div
             style={{
               display: "flex",
               alignItems: "center",
-              gap: 14,
               marginTop: 12,
             }}
           >
@@ -149,7 +135,7 @@ export default function OpenGraphImage() {
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                padding: "14px 28px",
+                padding: "14px 30px",
                 borderRadius: 16,
                 background: "#d9434e",
                 color: "#f8fafc",
@@ -158,16 +144,6 @@ export default function OpenGraphImage() {
               }}
             >
               Abrir regalo
-            </div>
-            <div
-              style={{
-                display: "flex",
-                fontSize: 22,
-                color: "#fde68a",
-                fontWeight: 600,
-              }}
-            >
-              Minijuego interactivo
             </div>
           </div>
         </div>
